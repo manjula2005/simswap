@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Identity Registration{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <div class="soc-shield-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+            </div>
+            <h2>BANKING IDENTITY REGISTRATION</h2>
+            <p class="auth-subtitle">Establish Trusted User & Geolocation Baseline</p>
+        </div>
+
+        <form action="{{ url_for('register') }}" method="POST" class="soc-form" id="registerForm">
+            <div class="form-group">
+                <label for="full_name">Full Legal Name</label>
+                <div class="input-with-icon">
+                    <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <input type="text" id="full_name" name="full_name" class="form-input" placeholder="e.g. Swati S Dandin" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Corporate / Banking Email</label>
+                <div class="input-with-icon">
+                    <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="user@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Registered Mobile Phone Number</label>
+                <div class="input-with-icon">
+                    <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+919999999999" required>
+                </div>
+                <small class="form-hint">Used for carrier IMSI signaling checks and step-up OTP challenge verification.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Strong Security Password</label>
+                <div class="input-with-icon">
+                    <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="••••••••••••" required>
+                </div>
+            </div>
+
+            <!-- Cascading Location Selector for Baseline Anchor -->
+            <div class="form-group location-group">
+                <div class="label-row">
+                    <label for="stateSelect">Registered Trusted Baseline Anchor</label>
+                    <span class="manual-badge">Permanent Baseline Anchor</span>
+                </div>
+
+                <div class="cascading-grid">
+                    <!-- State / UT Dropdown -->
+                    <div class="select-col">
+                        <label for="stateSelect" class="sub-field-label">1. State / Union Territory</label>
+                        <select id="stateSelect" name="state" class="form-input form-select" onchange="onStateChanged(this.value)" required>
+                            <option value="">-- Select State / UT --</option>
+                        </select>
+                    </div>
+
+                    <!-- District Dropdown -->
+                    <div class="select-col">
+                        <label for="districtSelect" class="sub-field-label">2. District</label>
+                        <select id="districtSelect" name="district" class="form-input form-select" onchange="onDistrictChanged(this.value)" required disabled>
+                            <option value="">-- Select District --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hidden Input carrying the canonical location to Flask backend -->
+                <input type="hidden" id="login_location" name="registered_location" value="">
+
+                <!-- Real-Time Location & Time Telemetry Card -->
+                <div id="locationTelemetryCard" class="location-telemetry-preview">
+                    <div class="preview-item">
+                        <span class="preview-label">BASELINE ANCHOR:</span>
+                        <span id="canonicalPreview" class="preview-val font-mono text-cyan">Select State & District</span>
+                    </div>
+                    <div class="preview-row">
+                        <div class="preview-subitem">
+                            <span class="preview-label">TIMEZONE:</span>
+                            <span id="timezonePreview" class="badge-tag">Asia/Kolkata (IST)</span>
+                        </div>
+                        <div class="preview-subitem">
+                            <span class="preview-label">LOCAL TIME:</span>
+                            <span id="localTimePreview" class="preview-time font-mono text-green">--:-- -- IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <small class="form-hint text-cyan">
+                    <strong>Critical Telemetry Rule:</strong> This location serves as your baseline trusted anchor. It is never overwritten by subsequent login locations.
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-soc-submit">
+                <span class="btn-text">PROVISION IDENTITY & STORE BASELINE</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </button>
+        </form>
+
+        <div class="auth-card-footer">
+            <span>Already have an authenticated identity?</span>
+            <a href="{{ url_for('login') }}" class="auth-link">Return to Login Portal</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

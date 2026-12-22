@@ -1,0 +1,482 @@
+{% extends "base.html" %}
+
+{% block title %}SOC Security Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Top Operator & Security Posture Card -->
+    <div class="soc-card user-overview-card">
+        <div class="overview-left">
+            <div class="user-avatar-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="user-meta">
+                <div class="user-name-row">
+                    <h2 class="user-name">{{ user.full_name }}</h2>
+                    <span class="soc-role-pill">ENTERPRISE BANKING CLIENT</span>
+                </div>
+                <div class="user-submeta">
+                    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> {{ user.email }}</span>
+                    <span class="dot-divider">•</span>
+                    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Phone: {{ masked_phone }}</span>
+                    <span class="dot-divider">•</span>
+                    <span>Baseline Anchor: <strong class="text-cyan">{{ user.registered_location }}</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="overview-right">
+            <!-- Dynamic Risk Gauge -->
+            <div class="risk-gauge-box">
+                <span class="metric-caption">CURRENT RISK SCORE</span>
+                <div class="score-display">
+                    <span class="score-number {% if latest_login and latest_login.risk_score >= 75 %}risk-critical{% elif latest_login and latest_login.risk_score >= 50 %}risk-high{% elif latest_login and latest_login.risk_score >= 25 %}risk-med{% else %}risk-low{% endif %}">
+                        {{ latest_login.risk_score if latest_login else 5 }}
+                    </span>
+                    <span class="score-max">/100</span>
+                </div>
+            </div>
+
+            <!-- Risk Level & Security Action Badges -->
+            <div class="posture-badges">
+                <div class="posture-group">
+                    <span class="metric-caption">RISK LEVEL</span>
+                    {% set rlevel = latest_login.risk_level if latest_login else 'LOW' %}
+                    <span class="badge badge-risk-{{ rlevel|lower }}">
+                        {{ rlevel }}
+                    </span>
+                </div>
+                <div class="posture-group">
+                    <span class="metric-caption">SECURITY ACTION</span>
+                    {% set raction = latest_login.action if latest_login else 'ALLOW' %}
+                    <span class="badge badge-action-{{ raction|lower|replace(' ', '-')|replace('/', '-') }}">
+                        {{ raction }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Telemetry Grid: Location, Velocity, Carrier SIM -->
+    <div class="soc-grid">
+        <!-- 1. LOCATION SECURITY TELEMETRY -->
+        <div class="soc-card telemetry-card">
+            <div class="card-header">
+                <div class="card-title-wrap">
+                    <div class="card-icon icon-cyan">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>LOCATION SECURITY TELEMETRY</h3>
+                        <span class="card-subtitle">Geographic Geodesic Verification</span>
+                    </div>
+                </div>
+                <span class="telemetry-badge">GEODESIC v2</span>
+            </div>
+
+            <div class="card-body">
+                <!-- Location & Time Structured Telemetry Grid -->
+                <div class="location-time-meta-grid">
+                    <div class="loc-meta-item">
+                        <span class="field-title">CURRENT LOGIN LOCATION</span>
+                        <div class="field-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+                            <span class="telemetry-val font-mono text-cyan">{{ location_telemetry.canonical }}</span>
+                        </div>
+                    </div>
+
+                    <div class="loc-submeta-row">
+                        <div class="loc-mini-item">
+                            <span class="stat-caption">STATE / UT</span>
+                            <span class="stat-val font-mono text-cyan">{{ location_telemetry.state }}</span>
+                        </div>
+                        <div class="loc-mini-item">
+                            <span class="stat-caption">DISTRICT</span>
+                            <span class="stat-val font-mono">{{ location_telemetry.district }}</span>
+                        </div>
+                        <div class="loc-mini-item">
+                            <span class="stat-caption">TIMEZONE</span>
+                            <span class="badge-tag">{{ location_telemetry.timezone }} ({{ local_time_data.tz_abbr }})</span>
+                        </div>
+                        <div class="loc-mini-item time-highlight">
+                            <span class="stat-caption">LOCAL TIME</span>
+                            <span id="dashboardLiveClock" class="stat-val font-mono text-green">{{ local_time_data.formatted }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="telemetry-row">
+                    <div class="telemetry-col">
+                        <span class="field-title">REGISTERED BASELINE ANCHOR</span>
+                        <div class="field-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            <span class="telemetry-val text-cyan font-mono">{{ user.registered_location }}</span>
+                        </div>
+                        <small class="field-note">Anchor: {{ reg_location_telemetry.district }}, {{ reg_location_telemetry.state }}</small>
+                    </div>
+
+                    <div class="telemetry-col">
+                        <span class="field-title">SESSION LOGIN TELEMETRY</span>
+                        <div class="field-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                            <span class="telemetry-val font-mono">{{ latest_login.timestamp | format_local_time(latest_login.login_location) if latest_login else 'Active' }}</span>
+                        </div>
+                        <small class="field-note">Session Timestamp in {{ location_telemetry.timezone }}</small>
+                    </div>
+                </div>
+
+                <!-- Match Status & Haversine Distance -->
+                <div class="location-status-container">
+                    <div class="status-indicator-box">
+                        <span class="field-title">LOCATION STATUS</span>
+                        {% if latest_login and latest_login.location_match == 'MATCH' %}
+                            <div class="status-badge badge-match">
+                                <span class="badge-icon">✓</span>
+                                <span class="badge-text">MATCH</span>
+                            </div>
+                        {% elif latest_login and latest_login.location_match == 'MISMATCH' %}
+                            <div class="status-badge badge-mismatch">
+                                <span class="badge-icon">✕</span>
+                                <span class="badge-text">MISMATCH</span>
+                            </div>
+                        {% else %}
+                            <div class="status-badge badge-unresolved">
+                                <span class="badge-icon">⚠</span>
+                                <span class="badge-text">LOCATION UNRESOLVED</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="distance-indicator-box">
+                        <span class="field-title">HAVERSINE DISPLACEMENT</span>
+                        <div class="distance-val-wrap">
+                            {% if latest_login and latest_login.location_match == 'MATCH' %}
+                                <span class="distance-number text-green font-mono">0.0 km</span>
+                                <span class="distance-detail">Identical canonical location</span>
+                            {% elif latest_login and latest_login.distance_km is not none %}
+                                <span class="distance-number text-red font-mono">~{{ latest_login.distance_km }} km</span>
+                                <span class="distance-detail">Calculated great-circle separation</span>
+                            {% else %}
+                                <span class="distance-number text-gray font-mono">Unavailable</span>
+                                <span class="distance-detail">Coordinates unresolved</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Telemetry Separation Callout -->
+                <div class="network-telemetry-box">
+                    <div class="net-left">
+                        <span class="net-label">NETWORK LAYER IP:</span>
+                        <code class="net-ip">{{ client_ip }}</code>
+                    </div>
+                    <div class="net-right">
+                        <span class="net-tag">OSI Layer 3 (Network)</span>
+                        <span class="net-tag net-tag-highlight">Location from Manual Telemetry</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. IMPOSSIBLE TRAVEL VELOCITY ANALYSIS -->
+        <div class="soc-card telemetry-card">
+            <div class="card-header">
+                <div class="card-title-wrap">
+                    <div class="card-icon icon-orange">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>IMPOSSIBLE TRAVEL VELOCITY ANALYSIS</h3>
+                        <span class="card-subtitle">Physics-Bound Travel Speed Detection</span>
+                    </div>
+                </div>
+                <span class="telemetry-badge">THRESHOLD: 800 km/h</span>
+            </div>
+
+            <div class="card-body">
+                <div class="travel-summary-grid">
+                    <div class="travel-stat-item">
+                        <span class="stat-caption">PREVIOUS LOGIN</span>
+                        <span class="stat-value font-mono">{{ travel_analysis.prev_location }}</span>
+                        {% if travel_analysis.prev_time_formatted and travel_analysis.prev_time_formatted != 'N/A' %}
+                            <small class="text-dim font-mono block-timestamp">{{ travel_analysis.prev_time_formatted }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="travel-stat-item">
+                        <span class="stat-caption">CURRENT LOGIN</span>
+                        <span class="stat-value font-mono">{{ travel_analysis.current_location }}</span>
+                        {% if travel_analysis.current_time_formatted %}
+                            <small class="text-dim font-mono block-timestamp">{{ travel_analysis.current_time_formatted }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="travel-stat-item">
+                        <span class="stat-caption">INTER-SESSION DISTANCE</span>
+                        <span class="stat-value font-mono">
+                            {% if travel_analysis.distance_km is not none %}
+                                {{ travel_analysis.distance_km }} km
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="travel-stat-item">
+                        <span class="stat-caption">ELAPSED TIME</span>
+                        <span class="stat-value font-mono">
+                            {% if travel_analysis.elapsed_minutes is not none %}
+                                {{ travel_analysis.elapsed_minutes }} minutes
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Velocity Gauge -->
+                <div class="velocity-computation-box">
+                    <div class="velocity-left">
+                        <span class="caption-label">REQUIRED PHYSICAL VELOCITY</span>
+                        <div class="vel-display">
+                            {% if travel_analysis.velocity_kmh is not none %}
+                                <span class="vel-number font-mono {% if travel_analysis.is_impossible %}text-red{% else %}text-green{% endif %}">
+                                    {{ travel_analysis.velocity_kmh }}
+                                </span>
+                                <span class="vel-unit">km/h</span>
+                            {% else %}
+                                <span class="vel-number font-mono text-gray">--</span>
+                                <span class="vel-unit">km/h</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="velocity-right">
+                        <span class="caption-label">TRAVEL STATUS VERDICT</span>
+                        {% if travel_analysis.status == 'IMPOSSIBLE TRAVEL DETECTED' %}
+                            <div class="travel-status-badge badge-travel-impossible">
+                                <span class="pulse-red"></span>
+                                IMPOSSIBLE TRAVEL DETECTED
+                            </div>
+                        {% elif travel_analysis.status == 'PLAUSIBLE TRAVEL VELOCITY' %}
+                            <div class="travel-status-badge badge-travel-plausible">
+                                <span class="dot-green"></span>
+                                PLAUSIBLE TRAVEL VELOCITY
+                            </div>
+                        {% else %}
+                            <div class="travel-status-badge badge-travel-insufficient">
+                                <span class="dot-slate"></span>
+                                INSUFFICIENT DATA
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="travel-rationale">
+                    <p class="rationale-text">{{ travel_analysis.message }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Telecom Carrier SIM Telemetry & Interactive Attack Simulation -->
+    <div class="soc-card carrier-sim-card">
+        <div class="card-header">
+            <div class="card-title-wrap">
+                <div class="card-icon icon-purple">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h3>TELECOM CARRIER SIM TELEMETRY</h3>
+                    <span class="card-subtitle">IMSI Line Signaling & SIM Swap Detection</span>
+                </div>
+            </div>
+            <div class="sim-status-indicator">
+                <span class="status-title-tag">SIM STATUS:</span>
+                <span id="currentSimBadge" class="badge-sim {% if user.sim_status == 'SIM_SWAP_DETECTED' %}badge-sim-swap-active{% elif user.sim_status == 'SIM_SWAP_VERIFIED' %}badge-sim-verified{% else %}badge-sim-original{% endif %}">
+                    {{ user.sim_status|replace('_', ' ') }}
+                </span>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="sim-telemetry-content">
+                <div class="sim-left-col">
+                    <div class="device-fingerprint-box">
+                        <h4>DEVICE FINGERPRINT TELEMETRY</h4>
+                        <div class="fp-item">
+                            <span class="fp-label">Registered Trusted Device:</span>
+                            <span class="fp-val font-mono">{{ user.registered_device or 'Primary Client Terminal' }}</span>
+                        </div>
+                        <div class="fp-item">
+                            <span class="fp-label">Current Connected Terminal:</span>
+                            <span class="fp-val font-mono">{{ current_ua }}</span>
+                        </div>
+                        <div class="fp-status-wrap">
+                            <span class="device-status-badge {% if device_status == 'DEVICE MATCHED' %}device-matched{% else %}device-new{% endif %}">
+                                {{ device_status }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Attack Simulation Trigger -->
+                    <div class="simulation-trigger-wrap">
+                        <p class="sim-lead-text">
+                            Test bank cybersecurity response by simulating a fraudulent telecom carrier SIM swap on this account.
+                        </p>
+                        <button type="button" id="btnSimulateSwap" class="btn btn-danger btn-soc-pulse" onclick="triggerSimSwap()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>SIMULATE SIM SWAP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OTP Challenge Interactive Panel -->
+                <div class="sim-right-col">
+                    <div id="otpChallengePanel" class="otp-panel {% if user.sim_status == 'SIM_SWAP_DETECTED' or active_challenge %}active-challenge{% else %}idle-challenge{% endif %}">
+                        <div class="otp-header">
+                            <div class="otp-alert-header">
+                                <span class="alert-icon-ring">⚠</span>
+                                <div>
+                                    <h4 class="text-red">SIM SWAP DETECTED</h4>
+                                    <p class="otp-subtitle">Additional step-up verification required</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="otp-body">
+                            <p class="otp-dest-text">
+                                OTP sent to registered phone: <strong id="otpPhoneDisplay" class="font-mono text-cyan">{{ masked_phone }}</strong>
+                            </p>
+
+                            <!-- Educational Demo OTP Display -->
+                            <div class="demo-otp-banner" id="demoOtpBanner">
+                                <span class="demo-otp-caption">EDUCATIONAL DEMO OTP:</span>
+                                <span id="demoOtpCode" class="demo-otp-digits font-mono">
+                                    {% if active_challenge %}
+                                        [Trigger SIM Swap to Refresh]
+                                    {% else %}
+                                        ------
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <form id="otpVerifyForm" onsubmit="submitOtpVerification(event)" class="otp-form">
+                                <input type="hidden" id="challengeIdInput" value="{{ active_challenge.challenge_id if active_challenge else '' }}">
+                                
+                                <div class="otp-input-wrap">
+                                    <label for="otpCodeInput">ENTER 6-DIGIT OTP:</label>
+                                    <input type="text" id="otpCodeInput" maxlength="6" pattern="[0-9]{6}" class="otp-input font-mono" placeholder="482913" autocomplete="one-time-code" required>
+                                </div>
+
+                                <div class="otp-actions">
+                                    <button type="submit" id="btnVerifyOtp" class="btn btn-success btn-verify">
+                                        VERIFY OTP
+                                    </button>
+                                </div>
+
+                                <div id="otpFeedback" class="otp-feedback-msg"></div>
+
+                                <div class="otp-limits-row">
+                                    <span id="attemptLimitDisplay">Attempts: Max 5</span>
+                                    <span class="dot-divider">•</span>
+                                    <span id="otpTimerDisplay">Expires in: 5 minutes</span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Security Audit Events for THIS user -->
+    <div class="soc-card audit-trail-card">
+        <div class="card-header">
+            <div class="card-title-wrap">
+                <div class="card-icon icon-blue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h3>USER SECURITY AUDIT TRAIL</h3>
+                    <span class="card-subtitle">Permanent, event-specific immutable telemetry for {{ user.full_name }}</span>
+                </div>
+            </div>
+            <a href="{{ url_for('security_logs', user_id=user.id) }}" class="btn-link">View Full Logs &rarr;</a>
+        </div>
+
+        <div class="card-body no-pad">
+            <div class="table-responsive">
+                <table class="soc-table">
+                    <thead>
+                        <tr>
+                            <th>TIMESTAMP (IST)</th>
+                            <th>EVENT TYPE</th>
+                            <th>DETECTED LOCATION</th>
+                            <th>IP ADDRESS</th>
+                            <th>RISK SCORE</th>
+                            <th>ACTION</th>
+                            <th>DETAILS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userAuditTableBody">
+                        {% for ev in recent_events %}
+                        <tr>
+                            <td class="font-mono text-dim">{{ ev.timestamp | format_local_time(ev.detected_location) }}</td>
+                            <td>
+                                <span class="event-tag tag-{{ ev.event_type|lower }}">
+                                    {{ ev.event_type }}
+                                </span>
+                            </td>
+                            <td class="font-mono">
+                                <span class="table-loc-pill">{{ ev.detected_location }}</span>
+                            </td>
+                            <td class="font-mono text-dim">{{ ev.ip_address }}</td>
+                            <td>
+                                <span class="font-mono font-bold {% if ev.risk_score >= 75 %}text-red{% elif ev.risk_score >= 50 %}text-orange{% elif ev.risk_score >= 25 %}text-yellow{% else %}text-green{% endif %}">
+                                    {{ ev.risk_score }}/100
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge badge-action-{{ ev.action|lower|replace(' ', '-')|replace('/', '-') }}">
+                                    {{ ev.action }}
+                                </span>
+                            </td>
+                            <td class="event-details-col">{{ ev.details }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-dim pad-lg">No security events logged yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

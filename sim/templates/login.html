@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Authentication Portal{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <div class="soc-shield-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </div>
+            <h2>BANKING ACCESS PORTAL</h2>
+            <p class="auth-subtitle">SIM Swap & Geolocation Telemetry Verification</p>
+        </div>
+
+        <form action="{{ url_for('login') }}" method="POST" class="soc-form" id="loginForm">
+            <div class="form-group">
+                <label for="email">Operator Email Address</label>
+                <div class="input-with-icon">
+                    <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="user@example.com" required autocomplete="username">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Security Password</label>
+                <div class="input-with-icon">
+                    <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="••••••••••••" required autocomplete="current-password">
+                </div>
+            </div>
+
+            <!-- Cascading Location Selector (State -> District) -->
+            <div class="form-group location-group">
+                <div class="label-row">
+                    <label for="stateSelect">Declared Telemetry Location</label>
+                    <span class="manual-badge">No GPS Permission Required</span>
+                </div>
+
+                <div class="cascading-grid">
+                    <!-- State / UT Dropdown -->
+                    <div class="select-col">
+                        <label for="stateSelect" class="sub-field-label">1. State / Union Territory</label>
+                        <select id="stateSelect" name="state" class="form-input form-select" onchange="onStateChanged(this.value)" required>
+                            <option value="">-- Select State / UT --</option>
+                        </select>
+                    </div>
+
+                    <!-- District Dropdown -->
+                    <div class="select-col">
+                        <label for="districtSelect" class="sub-field-label">2. District</label>
+                        <select id="districtSelect" name="district" class="form-input form-select" onchange="onDistrictChanged(this.value)" required disabled>
+                            <option value="">-- Select District --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hidden Input carrying the canonical location to Flask backend -->
+                <input type="hidden" id="login_location" name="login_location" value="">
+
+                <!-- Real-Time Location & Time Telemetry Card -->
+                <div id="locationTelemetryCard" class="location-telemetry-preview">
+                    <div class="preview-item">
+                        <span class="preview-label">CANONICAL TELEMETRY:</span>
+                        <span id="canonicalPreview" class="preview-val font-mono text-cyan">Select State & District</span>
+                    </div>
+                    <div class="preview-row">
+                        <div class="preview-subitem">
+                            <span class="preview-label">TIMEZONE:</span>
+                            <span id="timezonePreview" class="badge-tag">Asia/Kolkata (IST)</span>
+                        </div>
+                        <div class="preview-subitem">
+                            <span class="preview-label">LOCAL TIME:</span>
+                            <span id="localTimePreview" class="preview-time font-mono text-green">--:-- -- IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <small class="form-hint">
+                    Select your actual state and district manually. The security engine computes Haversine distance and travel velocity against baseline telemetry.
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-soc-submit">
+                <span class="btn-text">AUTHENTICATE & ANALYZE TELEMETRY</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </form>
+
+        <!-- Quick Demo Selector Box -->
+        <div class="demo-credentials-box">
+            <div class="demo-box-header">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>DEMO CREDENTIALS & SCENARIO TESTING</span>
+            </div>
+            <div class="demo-info">
+                <p><strong>Demo Account:</strong> <code>user@example.com</code> / <code>Demo@123</code></p>
+                <p><strong>Baseline Anchor:</strong> <code>Haveri, Karnataka, India</code></p>
+            </div>
+            <div class="demo-buttons">
+                <button type="button" class="btn-chip" onclick="fillDemo('user@example.com', 'Demo@123', 'Karnataka', 'Haveri')">
+                    Fill Scenario 1: MATCH (Karnataka &rarr; Haveri)
+                </button>
+                <button type="button" class="btn-chip chip-warn" onclick="fillDemo('user@example.com', 'Demo@123', 'Maharashtra', 'Mumbai')">
+                    Fill Scenario 2: MISMATCH (Maharashtra &rarr; Mumbai ~546km)
+                </button>
+                <button type="button" class="btn-chip chip-danger" onclick="fillDemo('user@example.com', 'Demo@123', 'Karnataka', 'Bengaluru Urban')">
+                    Fill Scenario 3: BENGALURU URBAN (~334km)
+                </button>
+            </div>
+        </div>
+
+        <div class="auth-card-footer">
+            <span>New banking account?</span>
+            <a href="{{ url_for('register') }}" class="auth-link">Register New Identity</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

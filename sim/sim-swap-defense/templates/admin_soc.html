@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Admin SOC Operations{% endblock %}
+
+{% block content %}
+<div class="soc-admin-container">
+    <!-- Page Header -->
+    <div class="soc-page-header">
+        <div class="header-left">
+            <h2>BANKING SECURITY OPERATIONS CENTER (SOC)</h2>
+            <p class="header-subtitle">Real-Time Autonomous Threat Detection & Carrier Telemetry Monitor</p>
+        </div>
+        <div class="header-right">
+            <span class="soc-live-pill"><span class="pulse-green"></span> LIVE TELEMETRY STREAM</span>
+        </div>
+    </div>
+
+    <!-- SOC Metric Cards Grid (6 Critical Counters) -->
+    <div class="soc-metrics-grid">
+        <!-- 1. Total Users -->
+        <div class="soc-stat-card">
+            <div class="stat-icon-wrap icon-cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+            <div class="stat-data">
+                <span class="stat-num font-mono">{{ total_users }}</span>
+                <span class="stat-name">TOTAL REGISTERED IDENTITIES</span>
+            </div>
+            <div class="stat-trend trend-neutral">Database Protected</div>
+        </div>
+
+        <!-- 2. Recent Login Attempts -->
+        <div class="soc-stat-card">
+            <div class="stat-icon-wrap icon-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                </svg>
+            </div>
+            <div class="stat-data">
+                <span class="stat-num font-mono">{{ recent_logins }}</span>
+                <span class="stat-name">RECENT LOGIN ATTEMPTS (24H)</span>
+            </div>
+            <div class="stat-trend trend-info">Haversine Analyzed</div>
+        </div>
+
+        <!-- 3. High Risk Events -->
+        <div class="soc-stat-card card-alert">
+            <div class="stat-icon-wrap icon-red">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <div class="stat-data">
+                <span class="stat-num font-mono text-red">{{ high_risk_events }}</span>
+                <span class="stat-name">HIGH / CRITICAL RISK ANOMALIES</span>
+            </div>
+            <div class="stat-trend trend-critical">Escalated to Verification</div>
+        </div>
+
+        <!-- 4. SIM Swap Events -->
+        <div class="soc-stat-card card-purple-accent">
+            <div class="stat-icon-wrap icon-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+            </div>
+            <div class="stat-data">
+                <span class="stat-num font-mono text-purple">{{ sim_swap_events }}</span>
+                <span class="stat-name">SIM SWAP ATTACK DETECTIONS</span>
+            </div>
+            <div class="stat-trend trend-warning">IMSI Line Swaps</div>
+        </div>
+
+        <!-- 5. Impossible Travel Events -->
+        <div class="soc-stat-card card-orange-accent">
+            <div class="stat-icon-wrap icon-orange">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+            </div>
+            <div class="stat-data">
+                <span class="stat-num font-mono text-orange">{{ impossible_travel_events }}</span>
+                <span class="stat-name">IMPOSSIBLE TRAVEL VIOLATIONS</span>
+            </div>
+            <div class="stat-trend trend-warning">&gt; 800 km/h Velocity</div>
+        </div>
+
+        <!-- 6. OTP Failures -->
+        <div class="soc-stat-card">
+            <div class="stat-icon-wrap icon-slate">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <div class="stat-data">
+                <span class="stat-num font-mono text-dim">{{ otp_failures }}</span>
+                <span class="stat-name">OTP VERIFICATION FAILURES</span>
+            </div>
+            <div class="stat-trend trend-neutral">Brute-Force Protected</div>
+        </div>
+    </div>
+
+    <!-- Global SOC Security Events Stream Table -->
+    <div class="soc-card full-table-card">
+        <div class="card-header">
+            <div class="card-title-wrap">
+                <div class="card-icon icon-cyan">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 14 14"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <h3>REAL-TIME SECURITY EVENTS STREAM</h3>
+                    <span class="card-subtitle">Permanent audit trail retaining each event's specific geographic location</span>
+                </div>
+            </div>
+            <a href="{{ url_for('security_logs') }}" class="btn btn-secondary btn-sm">Advanced Search & Filters</a>
+        </div>
+
+        <div class="card-body no-pad">
+            <div class="table-responsive">
+                <table class="soc-table">
+                    <thead>
+                        <tr>
+                            <th>TIMESTAMP (IST)</th>
+                            <th>USER</th>
+                            <th>EVENT TYPE</th>
+                            <th>IP ADDRESS</th>
+                            <th>EVENT LOCATION</th>
+                            <th>RISK SCORE</th>
+                            <th>ACTION</th>
+                            <th>DETAILS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ev in recent_soc_events %}
+                        <tr>
+                            <td class="font-mono text-dim">{{ ev.timestamp | format_local_time(ev.detected_location) }}</td>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="user-cell-name">{{ ev.full_name }}</span>
+                                    <span class="user-cell-email font-mono">{{ ev.email }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="event-tag tag-{{ ev.event_type|lower }}">
+                                    {{ ev.event_type }}
+                                </span>
+                            </td>
+                            <td class="font-mono text-dim">{{ ev.ip_address }}</td>
+                            <td class="font-mono">
+                                <span class="table-loc-pill">{{ ev.detected_location }}</span>
+                            </td>
+                            <td>
+                                <span class="font-mono font-bold {% if ev.risk_score >= 75 %}text-red{% elif ev.risk_score >= 50 %}text-orange{% elif ev.risk_score >= 25 %}text-yellow{% else %}text-green{% endif %}">
+                                    {{ ev.risk_score }}/100
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge badge-action-{{ ev.action|lower|replace(' ', '-')|replace('/', '-') }}">
+                                    {{ ev.action }}
+                                </span>
+                            </td>
+                            <td class="event-details-col">{{ ev.details }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-dim pad-lg">No security telemetry events registered yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Security Audit Logs{% endblock %}
+
+{% block content %}
+<div class="soc-admin-container">
+    <div class="soc-page-header">
+        <div class="header-left">
+            <h2>CYBERSECURITY AUDIT LOGS</h2>
+            <p class="header-subtitle">Immutable Forensic Telemetry & Cryptographic Verification Trail</p>
+        </div>
+        <div class="header-right">
+            <span class="soc-filter-count">Total Matches: <strong>{{ events|length }}</strong></span>
+        </div>
+    </div>
+
+    <!-- Filter Bar Card -->
+    <div class="soc-card filter-card">
+        <form method="GET" action="{{ url_for('security_logs') }}" class="filter-form">
+            <div class="filter-group">
+                <label for="user_id">Filter by User</label>
+                <select name="user_id" id="user_id" class="filter-select">
+                    <option value="">-- All Banking Users --</option>
+                    {% for u in all_users %}
+                        <option value="{{ u.id }}" {% if filter_user == u.id|string %}selected{% endif %}>
+                            {{ u.full_name }} ({{ u.email }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="event_type">Filter by Event Type</label>
+                <select name="event_type" id="event_type" class="filter-select">
+                    <option value="">-- All Security Events --</option>
+                    <option value="LOGIN_ATTEMPT" {% if filter_event == 'LOGIN_ATTEMPT' %}selected{% endif %}>LOGIN_ATTEMPT</option>
+                    <option value="LOGIN_SUCCESS" {% if filter_event == 'LOGIN_SUCCESS' %}selected{% endif %}>LOGIN_SUCCESS</option>
+                    <option value="LOGIN_FAILED" {% if filter_event == 'LOGIN_FAILED' %}selected{% endif %}>LOGIN_FAILED</option>
+                    <option value="LOCATION_MISMATCH" {% if filter_event == 'LOCATION_MISMATCH' %}selected{% endif %}>LOCATION_MISMATCH</option>
+                    <option value="IMPOSSIBLE_TRAVEL" {% if filter_event == 'IMPOSSIBLE_TRAVEL' %}selected{% endif %}>IMPOSSIBLE_TRAVEL</option>
+                    <option value="SIM_SWAP_DETECTED" {% if filter_event == 'SIM_SWAP_DETECTED' %}selected{% endif %}>SIM_SWAP_DETECTED</option>
+                    <option value="OTP_CHALLENGE_CREATED" {% if filter_event == 'OTP_CHALLENGE_CREATED' %}selected{% endif %}>OTP_CHALLENGE_CREATED</option>
+                    <option value="OTP_VERIFICATION_FAILED" {% if filter_event == 'OTP_VERIFICATION_FAILED' %}selected{% endif %}>OTP_VERIFICATION_FAILED</option>
+                    <option value="OTP_VERIFIED" {% if filter_event == 'OTP_VERIFIED' %}selected{% endif %}>OTP_VERIFIED</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="risk_level">Filter by Risk Level</label>
+                <select name="risk_level" id="risk_level" class="filter-select">
+                    <option value="">-- All Risk Levels --</option>
+                    <option value="LOW" {% if filter_risk == 'LOW' %}selected{% endif %}>LOW</option>
+                    <option value="MEDIUM" {% if filter_risk == 'MEDIUM' %}selected{% endif %}>MEDIUM</option>
+                    <option value="HIGH" {% if filter_risk == 'HIGH' %}selected{% endif %}>HIGH</option>
+                    <option value="CRITICAL" {% if filter_risk == 'CRITICAL' %}selected{% endif %}>CRITICAL</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="date">Filter by Date</label>
+                <input type="date" name="date" id="date" value="{{ filter_date }}" class="filter-input font-mono">
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+                <a href="{{ url_for('security_logs') }}" class="btn btn-secondary btn-sm">Reset</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Logs Table Card -->
+    <div class="soc-card full-table-card">
+        <div class="card-body no-pad">
+            <div class="table-responsive">
+                <table class="soc-table">
+                    <thead>
+                        <tr>
+                            <th>TIMESTAMP (IST)</th>
+                            <th>USER IDENTITY</th>
+                            <th>EVENT TYPE</th>
+                            <th>IP ADDRESS</th>
+                            <th>EVENT LOCATION</th>
+                            <th>RISK SCORE</th>
+                            <th>ACTION</th>
+                            <th>AUDIT DETAILS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ev in events %}
+                        <tr>
+                            <td class="font-mono text-dim">{{ ev.timestamp | format_local_time(ev.detected_location) }}</td>
+                            <td>
+                                <div class="user-cell">
+                                    <span class="user-cell-name">{{ ev.full_name }}</span>
+                                    <span class="user-cell-email font-mono">{{ ev.email }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="event-tag tag-{{ ev.event_type|lower }}">
+                                    {{ ev.event_type }}
+                                </span>
+                            </td>
+                            <td class="font-mono text-dim">{{ ev.ip_address }}</td>
+                            <td class="font-mono">
+                                <span class="table-loc-pill">{{ ev.detected_location }}</span>
+                            </td>
+                            <td>
+                                <span class="font-mono font-bold {% if ev.risk_score >= 75 %}text-red{% elif ev.risk_score >= 50 %}text-orange{% elif ev.risk_score >= 25 %}text-yellow{% else %}text-green{% endif %}">
+                                    {{ ev.risk_score }}/100
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge badge-action-{{ ev.action|lower|replace(' ', '-')|replace('/', '-') }}">
+                                    {{ ev.action }}
+                                </span>
+                            </td>
+                            <td class="event-details-col">{{ ev.details }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-dim pad-lg">No security events found matching the specified query filters.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

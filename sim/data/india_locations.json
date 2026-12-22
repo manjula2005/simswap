@@ -1,0 +1,443 @@
+{
+  "states": {
+    "Andhra Pradesh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Visakhapatnam": { "latitude": 17.6868, "longitude": 83.2185 },
+        "Vijayawada (NTR)": { "latitude": 16.5062, "longitude": 80.6480 },
+        "Guntur": { "latitude": 16.3067, "longitude": 80.4365 },
+        "Tirupati": { "latitude": 13.6288, "longitude": 79.4192 },
+        "Kurnool": { "latitude": 15.8281, "longitude": 78.0373 },
+        "Nellore": { "latitude": 14.4426, "longitude": 79.9865 },
+        "Ananthapuramu": { "latitude": 14.6819, "longitude": 77.6006 },
+        "Kakinada": { "latitude": 16.9891, "longitude": 82.2475 },
+        "Kadapa": { "latitude": 14.4673, "longitude": 78.8242 },
+        "Chittoor": { "latitude": 13.2172, "longitude": 79.1003 }
+      }
+    },
+    "Arunachal Pradesh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Itanagar (Papum Pare)": { "latitude": 27.0844, "longitude": 93.6053 },
+        "Tawang": { "latitude": 27.5861, "longitude": 91.8594 },
+        "West Kameng": { "latitude": 27.2645, "longitude": 92.4159 },
+        "East Siang (Pasighat)": { "latitude": 28.0664, "longitude": 95.3267 },
+        "Changlang": { "latitude": 27.1264, "longitude": 95.7335 },
+        "Lower Subansiri (Ziro)": { "latitude": 27.5960, "longitude": 93.8340 }
+      }
+    },
+    "Assam": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Kamrup Metropolitan (Guwahati)": { "latitude": 26.1445, "longitude": 91.7362 },
+        "Dibrugarh": { "latitude": 27.4728, "longitude": 94.9120 },
+        "Cachar (Silchar)": { "latitude": 24.8333, "longitude": 92.7789 },
+        "Jorhat": { "latitude": 26.7509, "longitude": 94.2037 },
+        "Nagaon": { "latitude": 26.3464, "longitude": 92.6840 },
+        "Sonitpur (Tezpur)": { "latitude": 26.6528, "longitude": 92.7926 }
+      }
+    },
+    "Bihar": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Patna": { "latitude": 25.5941, "longitude": 85.1376 },
+        "Gaya": { "latitude": 24.7914, "longitude": 85.0002 },
+        "Muzaffarpur": { "latitude": 26.1209, "longitude": 85.3647 },
+        "Bhagalpur": { "latitude": 25.2425, "longitude": 86.9842 },
+        "Darbhanga": { "latitude": 26.1542, "longitude": 85.8918 },
+        "Purnia": { "latitude": 25.7771, "longitude": 87.4753 },
+        "Nalanda (Bihar Sharif)": { "latitude": 25.1982, "longitude": 85.5149 }
+      }
+    },
+    "Chhattisgarh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Raipur": { "latitude": 21.2514, "longitude": 81.6296 },
+        "Bilaspur": { "latitude": 22.0797, "longitude": 82.1409 },
+        "Durg": { "latitude": 21.1904, "longitude": 81.2849 },
+        "Korba": { "latitude": 22.3595, "longitude": 82.7501 },
+        "Rajnandgaon": { "latitude": 21.0977, "longitude": 81.0348 },
+        "Bastar (Jagdalpur)": { "latitude": 19.0740, "longitude": 82.0081 }
+      }
+    },
+    "Goa": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "North Goa (Panaji)": { "latitude": 15.4909, "longitude": 73.8278 },
+        "South Goa (Margao)": { "latitude": 15.2832, "longitude": 73.9862 },
+        "Goa": { "latitude": 15.2993, "longitude": 74.1240 }
+      }
+    },
+    "Gujarat": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Ahmedabad": { "latitude": 23.0225, "longitude": 72.5714 },
+        "Surat": { "latitude": 21.1702, "longitude": 72.8311 },
+        "Vadodara": { "latitude": 22.3072, "longitude": 73.1812 },
+        "Rajkot": { "latitude": 22.3039, "longitude": 70.8022 },
+        "Bhavnagar": { "latitude": 21.7645, "longitude": 72.1519 },
+        "Jamnagar": { "latitude": 22.4707, "longitude": 70.0577 },
+        "Gandhinagar": { "latitude": 23.2156, "longitude": 72.6369 },
+        "Kutch (Bhuj)": { "latitude": 23.2420, "longitude": 69.6669 }
+      }
+    },
+    "Haryana": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Gurugram": { "latitude": 28.4595, "longitude": 77.0266 },
+        "Faridabad": { "latitude": 28.4089, "longitude": 77.3178 },
+        "Panipat": { "latitude": 29.3909, "longitude": 76.9635 },
+        "Ambala": { "latitude": 30.3782, "longitude": 76.7767 },
+        "Hisar": { "latitude": 29.1492, "longitude": 75.7217 },
+        "Karnal": { "latitude": 29.6857, "longitude": 76.9905 },
+        "Rohtak": { "latitude": 28.8955, "longitude": 76.6066 },
+        "Panchkula": { "latitude": 30.6942, "longitude": 76.8606 }
+      }
+    },
+    "Himachal Pradesh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Shimla": { "latitude": 31.1048, "longitude": 77.1734 },
+        "Kangra (Dharamshala)": { "latitude": 32.2190, "longitude": 76.3234 },
+        "Mandi": { "latitude": 31.7087, "longitude": 76.9320 },
+        "Solan": { "latitude": 30.9045, "longitude": 77.0967 },
+        "Kullu": { "latitude": 31.9579, "longitude": 77.1095 },
+        "Hamirpur": { "latitude": 31.6862, "longitude": 76.5213 }
+      }
+    },
+    "Jharkhand": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Ranchi": { "latitude": 23.3441, "longitude": 85.3096 },
+        "East Singhbhum (Jamshedpur)": { "latitude": 22.8046, "longitude": 86.2029 },
+        "Dhanbad": { "latitude": 23.7957, "longitude": 86.4304 },
+        "Bokaro": { "latitude": 23.6693, "longitude": 86.1511 },
+        "Deoghar": { "latitude": 24.4826, "longitude": 86.7001 },
+        "Hazaribagh": { "latitude": 23.9937, "longitude": 85.3637 }
+      }
+    },
+    "Karnataka": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Haveri": { "latitude": 14.7954, "longitude": 75.3992 },
+        "Bengaluru Urban": { "latitude": 12.9716, "longitude": 77.5946 },
+        "Bengaluru Rural": { "latitude": 13.2384, "longitude": 77.5619 },
+        "Dharwad": { "latitude": 15.4589, "longitude": 75.0078 },
+        "Hubballi": { "latitude": 15.3647, "longitude": 75.1240 },
+        "Mysuru": { "latitude": 12.2958, "longitude": 76.6394 },
+        "Dakshina Kannada (Mangaluru)": { "latitude": 12.9141, "longitude": 74.8560 },
+        "Belagavi": { "latitude": 15.8497, "longitude": 74.4977 },
+        "Ballari": { "latitude": 15.1394, "longitude": 76.9214 },
+        "Kalaburagi": { "latitude": 17.3297, "longitude": 76.8343 },
+        "Shivamogga": { "latitude": 13.9299, "longitude": 75.5681 },
+        "Tumakuru": { "latitude": 13.3379, "longitude": 77.1010 },
+        "Udupi": { "latitude": 13.3409, "longitude": 74.7421 },
+        "Vijayapura": { "latitude": 16.8302, "longitude": 75.7100 },
+        "Davanagere": { "latitude": 14.4644, "longitude": 75.9218 },
+        "Hassan": { "latitude": 13.0033, "longitude": 76.1004 },
+        "Bagalkote": { "latitude": 16.1691, "longitude": 75.6615 },
+        "Bidar": { "latitude": 17.9104, "longitude": 77.5199 },
+        "Chamarajanagar": { "latitude": 11.9261, "longitude": 76.9437 },
+        "Chikkamagaluru": { "latitude": 13.3161, "longitude": 75.7720 },
+        "Chitradurga": { "latitude": 14.2251, "longitude": 76.3980 },
+        "Gadag": { "latitude": 15.4319, "longitude": 75.6355 },
+        "Kodagu (Madikeri)": { "latitude": 12.4244, "longitude": 75.7382 },
+        "Kolar": { "latitude": 13.1358, "longitude": 78.1348 },
+        "Koppal": { "latitude": 15.3556, "longitude": 76.1554 },
+        "Mandya": { "latitude": 12.5218, "longitude": 76.8951 },
+        "Raichur": { "latitude": 16.2076, "longitude": 77.3463 },
+        "Ramanagara": { "latitude": 12.7150, "longitude": 77.2813 },
+        "Uttara Kannada (Karwar)": { "latitude": 14.8185, "longitude": 74.1303 },
+        "Yadgir": { "latitude": 16.7644, "longitude": 77.1378 }
+      }
+    },
+    "Kerala": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Ernakulam (Kochi)": { "latitude": 9.9312, "longitude": 76.2673 },
+        "Thiruvananthapuram": { "latitude": 8.5241, "longitude": 76.9366 },
+        "Kozhikode": { "latitude": 11.2588, "longitude": 75.7804 },
+        "Thrissur": { "latitude": 10.5276, "longitude": 76.2144 },
+        "Kollam": { "latitude": 8.8932, "longitude": 76.6141 },
+        "Kannur": { "latitude": 11.8745, "longitude": 75.3704 },
+        "Alappuzha": { "latitude": 9.4981, "longitude": 76.3388 },
+        "Kottayam": { "latitude": 9.5916, "longitude": 76.5222 },
+        "Palakkad": { "latitude": 10.7867, "longitude": 76.6548 },
+        "Malappuram": { "latitude": 11.0510, "longitude": 76.0711 },
+        "Wayanad (Kalpetta)": { "latitude": 11.6050, "longitude": 76.0827 },
+        "Idukki (Painavu)": { "latitude": 9.8500, "longitude": 76.9400 },
+        "Kasaragod": { "latitude": 12.4996, "longitude": 74.9869 },
+        "Pathanamthitta": { "latitude": 9.2648, "longitude": 76.7870 }
+      }
+    },
+    "Madhya Pradesh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Bhopal": { "latitude": 23.2599, "longitude": 77.4126 },
+        "Indore": { "latitude": 22.7196, "longitude": 75.8577 },
+        "Gwalior": { "latitude": 26.2183, "longitude": 78.1828 },
+        "Jabalpur": { "latitude": 23.1815, "longitude": 79.9864 },
+        "Ujjain": { "latitude": 23.1765, "longitude": 75.7885 },
+        "Sagar": { "latitude": 23.8388, "longitude": 78.7378 },
+        "Rewa": { "latitude": 24.5362, "longitude": 81.3037 },
+        "Satna": { "latitude": 24.5828, "longitude": 80.8294 }
+      }
+    },
+    "Maharashtra": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Mumbai": { "latitude": 19.0760, "longitude": 72.8777 },
+        "Mumbai Suburban": { "latitude": 19.1307, "longitude": 72.8687 },
+        "Pune": { "latitude": 18.5204, "longitude": 73.8567 },
+        "Nagpur": { "latitude": 21.1458, "longitude": 79.0882 },
+        "Thane": { "latitude": 19.2183, "longitude": 72.9781 },
+        "Nashik": { "latitude": 19.9975, "longitude": 73.7898 },
+        "Chhatrapati Sambhajinagar (Aurangabad)": { "latitude": 19.8762, "longitude": 75.3433 },
+        "Solapur": { "latitude": 17.6599, "longitude": 75.9064 },
+        "Kolhapur": { "latitude": 16.7050, "longitude": 74.2433 },
+        "Amravati": { "latitude": 20.9320, "longitude": 77.7523 },
+        "Nanded": { "latitude": 19.1383, "longitude": 77.3210 }
+      }
+    },
+    "Manipur": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Imphal West": { "latitude": 24.8170, "longitude": 93.9368 },
+        "Imphal East": { "latitude": 24.7964, "longitude": 93.9554 },
+        "Churachandpur": { "latitude": 24.3333, "longitude": 93.6667 },
+        "Thoubal": { "latitude": 24.6333, "longitude": 94.0167 },
+        "Bishnupur": { "latitude": 24.6333, "longitude": 93.7667 },
+        "Ukhrul": { "latitude": 25.0500, "longitude": 94.3667 }
+      }
+    },
+    "Meghalaya": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "East Khasi Hills (Shillong)": { "latitude": 25.5788, "longitude": 91.8933 },
+        "West Garo Hills (Tura)": { "latitude": 25.5144, "longitude": 90.2033 },
+        "Ri Bhoi (Nongpoh)": { "latitude": 25.9042, "longitude": 91.8803 },
+        "West Jaintia Hills (Jowai)": { "latitude": 25.4500, "longitude": 92.2000 }
+      }
+    },
+    "Mizoram": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Aizawl": { "latitude": 23.7271, "longitude": 92.7176 },
+        "Lunglei": { "latitude": 22.8883, "longitude": 92.7441 },
+        "Champhai": { "latitude": 23.4750, "longitude": 93.3280 },
+        "Kolasib": { "latitude": 24.2244, "longitude": 92.6775 },
+        "Serchhip": { "latitude": 23.3417, "longitude": 92.8500 }
+      }
+    },
+    "Nagaland": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Kohima": { "latitude": 25.6751, "longitude": 94.1086 },
+        "Dimapur": { "latitude": 25.9090, "longitude": 93.7266 },
+        "Mokokchung": { "latitude": 26.3250, "longitude": 94.5200 },
+        "Tuensang": { "latitude": 26.2800, "longitude": 94.8300 },
+        "Mon": { "latitude": 26.7500, "longitude": 95.1000 },
+        "Wokha": { "latitude": 26.1000, "longitude": 94.2700 }
+      }
+    },
+    "Odisha": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Khurda (Bhubaneswar)": { "latitude": 20.2961, "longitude": 85.8245 },
+        "Cuttack": { "latitude": 20.4625, "longitude": 85.8828 },
+        "Sundargarh (Rourkela)": { "latitude": 22.2604, "longitude": 84.8536 },
+        "Puri": { "latitude": 19.8135, "longitude": 85.8312 },
+        "Sambalpur": { "latitude": 21.4669, "longitude": 83.9812 },
+        "Ganjam (Berhampur)": { "latitude": 19.3150, "longitude": 84.7941 },
+        "Balasore": { "latitude": 21.4934, "longitude": 86.9135 }
+      }
+    },
+    "Punjab": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Ludhiana": { "latitude": 30.9010, "longitude": 75.8573 },
+        "Amritsar": { "latitude": 31.6340, "longitude": 74.8723 },
+        "Jalandhar": { "latitude": 31.3260, "longitude": 75.5762 },
+        "Patiala": { "latitude": 30.3398, "longitude": 76.3869 },
+        "Bathinda": { "latitude": 30.2110, "longitude": 74.9455 },
+        "SAS Nagar (Mohali)": { "latitude": 30.7046, "longitude": 76.7179 },
+        "Hoshiarpur": { "latitude": 31.5273, "longitude": 75.9149 }
+      }
+    },
+    "Rajasthan": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Jaipur": { "latitude": 26.9124, "longitude": 75.7873 },
+        "Jodhpur": { "latitude": 26.2389, "longitude": 73.0243 },
+        "Udaipur": { "latitude": 24.5854, "longitude": 73.7125 },
+        "Kota": { "latitude": 25.2138, "longitude": 75.8648 },
+        "Bikaner": { "latitude": 28.0229, "longitude": 73.3119 },
+        "Ajmer": { "latitude": 26.4499, "longitude": 74.6399 },
+        "Bhilwara": { "latitude": 25.3407, "longitude": 74.6313 },
+        "Alwar": { "latitude": 27.5530, "longitude": 76.6346 }
+      }
+    },
+    "Sikkim": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "East Sikkim (Gangtok)": { "latitude": 27.3389, "longitude": 88.6065 },
+        "West Sikkim (Gyalshing)": { "latitude": 27.2889, "longitude": 88.2392 },
+        "North Sikkim (Mangan)": { "latitude": 27.5000, "longitude": 88.5300 },
+        "South Sikkim (Namchi)": { "latitude": 27.1667, "longitude": 88.3500 }
+      }
+    },
+    "Tamil Nadu": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Chennai": { "latitude": 13.0827, "longitude": 80.2707 },
+        "Coimbatore": { "latitude": 11.0168, "longitude": 76.9558 },
+        "Madurai": { "latitude": 9.9252, "longitude": 78.1198 },
+        "Tiruchirappalli": { "latitude": 10.7905, "longitude": 78.7047 },
+        "Salem": { "latitude": 11.6643, "longitude": 78.1460 },
+        "Tirunelveli": { "latitude": 8.7139, "longitude": 77.7567 },
+        "Erode": { "latitude": 11.3410, "longitude": 77.7172 },
+        "Vellore": { "latitude": 12.9165, "longitude": 79.1325 },
+        "Thanjavur": { "latitude": 10.7870, "longitude": 79.1378 },
+        "Kanchipuram": { "latitude": 12.8342, "longitude": 79.7036 }
+      }
+    },
+    "Telangana": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Hyderabad": { "latitude": 17.3850, "longitude": 78.4867 },
+        "Warangal": { "latitude": 17.9689, "longitude": 79.5941 },
+        "Nizamabad": { "latitude": 18.6725, "longitude": 78.0941 },
+        "Karimnagar": { "latitude": 18.4386, "longitude": 79.1288 },
+        "Khammam": { "latitude": 17.2473, "longitude": 80.1514 },
+        "Ramagundam": { "latitude": 18.7551, "longitude": 79.5135 },
+        "Mahbubnagar": { "latitude": 16.7488, "longitude": 78.0035 },
+        "Nalgonda": { "latitude": 17.0575, "longitude": 79.2684 }
+      }
+    },
+    "Tripura": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "West Tripura (Agartala)": { "latitude": 23.8315, "longitude": 91.2868 },
+        "Gomati (Udaipur)": { "latitude": 23.5333, "longitude": 91.4833 },
+        "North Tripura (Dharmanagar)": { "latitude": 24.3833, "longitude": 92.1667 },
+        "Dhalai (Ambassa)": { "latitude": 23.9167, "longitude": 91.8500 }
+      }
+    },
+    "Uttar Pradesh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Lucknow": { "latitude": 26.8467, "longitude": 80.9462 },
+        "Kanpur Nagar": { "latitude": 26.4499, "longitude": 80.3319 },
+        "Varanasi": { "latitude": 25.3176, "longitude": 82.9739 },
+        "Agra": { "latitude": 27.1767, "longitude": 78.0081 },
+        "Prayagraj (Allahabad)": { "latitude": 25.4358, "longitude": 81.8463 },
+        "Gautam Buddha Nagar (Noida)": { "latitude": 28.5355, "longitude": 77.3910 },
+        "Ghaziabad": { "latitude": 28.6692, "longitude": 77.4538 },
+        "Meerut": { "latitude": 28.9845, "longitude": 77.7064 },
+        "Bareilly": { "latitude": 28.3670, "longitude": 79.4304 },
+        "Aligarh": { "latitude": 27.8974, "longitude": 78.0880 },
+        "Gorakhpur": { "latitude": 26.7606, "longitude": 83.3732 },
+        "Moradabad": { "latitude": 28.8351, "longitude": 78.7747 },
+        "Ayodhya": { "latitude": 26.7922, "longitude": 82.1998 }
+      }
+    },
+    "Uttarakhand": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Dehradun": { "latitude": 30.3165, "longitude": 78.0322 },
+        "Haridwar": { "latitude": 29.9457, "longitude": 78.1642 },
+        "Nainital": { "latitude": 29.3919, "longitude": 79.4542 },
+        "Udham Singh Nagar (Rudrapur)": { "latitude": 28.9800, "longitude": 79.4000 },
+        "Almora": { "latitude": 29.5960, "longitude": 79.6590 },
+        "Pauri Garhwal": { "latitude": 30.1500, "longitude": 78.7800 }
+      }
+    },
+    "West Bengal": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Kolkata": { "latitude": 22.5726, "longitude": 88.3639 },
+        "North 24 Parganas": { "latitude": 22.7212, "longitude": 88.4816 },
+        "South 24 Parganas": { "latitude": 22.1643, "longitude": 88.4326 },
+        "Howrah": { "latitude": 22.5958, "longitude": 88.2636 },
+        "Darjeeling": { "latitude": 27.0410, "longitude": 88.2663 },
+        "Siliguri": { "latitude": 26.7271, "longitude": 88.3953 },
+        "Paschim Bardhaman (Asansol)": { "latitude": 23.6739, "longitude": 86.9524 },
+        "Purba Medinipur": { "latitude": 21.9333, "longitude": 87.7833 },
+        "Malda": { "latitude": 25.0000, "longitude": 88.1500 },
+        "Murshidabad (Baharampur)": { "latitude": 24.1000, "longitude": 88.2500 }
+      }
+    }
+  },
+  "union_territories": {
+    "Andaman and Nicobar Islands": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "South Andaman (Port Blair)": { "latitude": 11.6234, "longitude": 92.7265 },
+        "North and Middle Andaman": { "latitude": 12.9234, "longitude": 92.9265 },
+        "Nicobar": { "latitude": 7.0000, "longitude": 93.8000 }
+      }
+    },
+    "Chandigarh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Chandigarh": { "latitude": 30.7333, "longitude": 76.7794 }
+      }
+    },
+    "Dadra and Nagar Haveli and Daman and Diu": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Daman": { "latitude": 20.3974, "longitude": 72.8328 },
+        "Diu": { "latitude": 20.7144, "longitude": 70.9874 },
+        "Dadra and Nagar Haveli (Silvassa)": { "latitude": 20.2763, "longitude": 73.0083 }
+      }
+    },
+    "Delhi": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "New Delhi": { "latitude": 28.6139, "longitude": 77.2090 },
+        "Central Delhi": { "latitude": 28.6453, "longitude": 77.2128 },
+        "North Delhi": { "latitude": 28.7041, "longitude": 77.1025 },
+        "South Delhi": { "latitude": 28.5355, "longitude": 77.2500 },
+        "East Delhi": { "latitude": 28.6280, "longitude": 77.2950 },
+        "West Delhi": { "latitude": 28.6562, "longitude": 77.0715 },
+        "North West Delhi": { "latitude": 28.7300, "longitude": 77.0500 },
+        "South West Delhi": { "latitude": 28.5921, "longitude": 76.9740 }
+      }
+    },
+    "Jammu and Kashmir": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Srinagar": { "latitude": 34.0837, "longitude": 74.7973 },
+        "Jammu": { "latitude": 32.7266, "longitude": 74.8570 },
+        "Anantnag": { "latitude": 33.7311, "longitude": 75.1522 },
+        "Baramulla": { "latitude": 34.2000, "longitude": 74.3500 },
+        "Udhampur": { "latitude": 32.9250, "longitude": 75.1417 },
+        "Kathua": { "latitude": 32.3700, "longitude": 75.5200 }
+      }
+    },
+    "Ladakh": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Leh": { "latitude": 34.1526, "longitude": 77.5771 },
+        "Kargil": { "latitude": 34.5539, "longitude": 76.1349 }
+      }
+    },
+    "Lakshadweep": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Kavaratti": { "latitude": 10.5667, "longitude": 72.6417 },
+        "Agatti": { "latitude": 10.8533, "longitude": 72.1931 },
+        "Minicoy": { "latitude": 8.2833, "longitude": 73.0500 }
+      }
+    },
+    "Puducherry": {
+      "timezone": "Asia/Kolkata",
+      "districts": {
+        "Puducherry": { "latitude": 11.9416, "longitude": 79.8083 },
+        "Karaikal": { "latitude": 10.9254, "longitude": 79.8380 },
+        "Mahe": { "latitude": 11.7003, "longitude": 75.5342 },
+        "Yanam": { "latitude": 16.7333, "longitude": 82.2167 }
+      }
+    }
+  }
+}
